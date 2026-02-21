@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Çınar 🎂 | Truva Ekibi</title>
+    <meta name="description" content="Çınar'a özel doğum günü sürprizi - Truva Ekibi'nden sevgiyle">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <p class="preloader-text">Sürpriz Hazırlanıyor...</p>
+        </div>
+    </div>
+
+    <!-- ===== STAR CANVAS ===== -->
+    <canvas id="starsCanvas"></canvas>
+
+    <!-- ===== FLOATING PARTICLES ===== -->
+    <div id="particles-container"></div>
+
+    <!-- ===== SECTION 0: PASSWORD GATE ===== -->
+    <section id="password-gate" class="fullscreen-section active-section">
+        <div class="gate-bg-effects">
+            <div class="gate-orb gate-orb-1"></div>
+            <div class="gate-orb gate-orb-2"></div>
+            <div class="gate-orb gate-orb-3"></div>
+        </div>
+        <div class="gate-content">
+            <div class="gate-emblem">
+                <svg viewBox="0 0 120 120" class="emblem-svg">
+                    <defs>
+                        <linearGradient id="emblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD700" />
+                            <stop offset="50%" style="stop-color:#FFA500" />
+                            <stop offset="100%" style="stop-color:#FF6347" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="url(#emblemGrad)" stroke-width="2"
+                        opacity="0.5" />
+                    <circle cx="60" cy="60" r="45" fill="none" stroke="url(#emblemGrad)" stroke-width="1"
+                        opacity="0.3" />
+                    <text x="60" y="55" text-anchor="middle" fill="url(#emblemGrad)" font-family="Playfair Display"
+                        font-size="18" font-weight="700">TRUVA</text>
+                    <text x="60" y="75" text-anchor="middle" fill="url(#emblemGrad)" font-family="Inter" font-size="9"
+                        letter-spacing="3">EKİBİ</text>
+                </svg>
+            </div>
+            <h1 class="gate-title">Özel Davetiye</h1>
+            <p class="gate-subtitle">Bu alan sadece Truva üyelerine özeldir</p>
+            <div class="gate-input-wrapper">
+                <input type="password" id="password-input" placeholder="Şifreyi gir..." autocomplete="off" />
+                <button id="password-btn" class="gate-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            <p id="password-error" class="gate-error"></p>
+            <p class="gate-hint">İpucu: Ekibimizin adı (küçük harf)</p>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 1: CINEMATIC INTRO ===== -->
+    <section id="intro-section" class="fullscreen-section hidden-section">
+        <div class="intro-overlay"></div>
+        <div class="intro-content">
+            <div class="intro-sparkle-container">
+                <div class="sparkle s1"></div>
+                <div class="sparkle s2"></div>
+                <div class="sparkle s3"></div>
+                <div class="sparkle s4"></div>
+                <div class="sparkle s5"></div>
+                <div class="sparkle s6"></div>
+            </div>
+            <div class="intro-text-block">
+                <p class="intro-pre-text animate-text">Truva Ekibi sunar...</p>
+                <h1 class="intro-main-title animate-text delay-1">
+                    İyi Ki Doğdun
+                    <span class="intro-name-highlight">Çınar</span>
+                    <span class="intro-nickname">namı diğer papel canavarı</span>
+                </h1>
+                <div class="intro-line animate-text delay-2"></div>
+                <p class="intro-quote animate-text delay-3">"Dostluk, yıldızlar gibidir. Her zaman orada olduğunu
+                    bilirsin, karanlıkta bile."</p>
+            </div>
+            <button id="enter-btn" class="enter-button animate-text delay-4">
+                <span>Sürprize Gir</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-content" class="hidden-main">
+
+        <!-- ===== HERO / BIRTHDAY SECTION ===== -->
+        <section id="hero-section" class="content-section">
+            <div class="hero-bg-gradient"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-left">
+                        <div class="hero-badge">
+                            <span class="badge-dot"></span>
+                            <span>Doğum Günün Kutlu Olsun!</span>
+                        </div>
+                        <h1 class="hero-name">
+                            <span class="hero-name-line">Çınar</span>
+                        </h1>
+                        <p class="hero-desc">
+                            Truva Ekibi olarak seni kutluyoruz! Yıllar geçse de, dostluğumuz hep aynı kalacak.
+                            Bu özel günde sana en güzel dileklerimizi yolluyoruz.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="24" height="24">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="1000">0</span>
+                                    <span class="stat-label">Gün Beraber</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="24" height="24">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="1">0</span>
+                                    <span class="stat-label">Truva Ailesi</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="24" height="24">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="999">0</span>
+                                    <span class="stat-label">Anı Biriktirdik</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-right">
+                        <div class="hero-visual">
+                            <div class="hero-cake-container">
+                                <div class="cake-glow"></div>
+                                <svg viewBox="0 0 300 320" class="cake-svg">
+                                    <!-- Cake Base -->
+                                    <ellipse cx="150" cy="280" rx="120" ry="20" fill="#2a1a3e" opacity="0.3" />
+                                    <!-- Bottom Layer -->
+                                    <rect x="50" y="220" width="200" height="60" rx="10" fill="url(#cakeGrad1)" />
+                                    <rect x="50" y="220" width="200" height="15" rx="8" fill="rgba(255,255,255,0.1)" />
+                                    <!-- Middle Layer -->
+                                    <rect x="70" y="160" width="160" height="65" rx="10" fill="url(#cakeGrad2)" />
+                                    <rect x="70" y="160" width="160" height="15" rx="8" fill="rgba(255,255,255,0.1)" />
+                                    <!-- Top Layer -->
+                                    <rect x="90" y="110" width="120" height="55" rx="10" fill="url(#cakeGrad3)" />
+                                    <rect x="90" y="110" width="120" height="12" rx="8" fill="rgba(255,255,255,0.15)" />
+                                    <!-- Candles -->
+                                    <rect x="120" y="75" width="4" height="38" rx="2" fill="#FFD700" />
+                                    <rect x="148" y="70" width="4" height="43" rx="2" fill="#FF6B6B" />
+                                    <rect x="176" y="75" width="4" height="38" rx="2" fill="#4ECDC4" />
+                                    <!-- Flames -->
+                                    <g class="flame flame-1">
+                                        <ellipse cx="122" cy="68" rx="5" ry="10" fill="#FFD700" />
+                                        <ellipse cx="122" cy="68" rx="3" ry="7" fill="#FFF" />
+                                    </g>
+                                    <g class="flame flame-2">
+                                        <ellipse cx="150" cy="63" rx="6" ry="12" fill="#FF6B6B" />
+                                        <ellipse cx="150" cy="63" rx="3" ry="8" fill="#FFF" />
+                                    </g>
+                                    <g class="flame flame-3">
+                                        <ellipse cx="178" cy="68" rx="5" ry="10" fill="#4ECDC4" />
+                                        <ellipse cx="178" cy="68" rx="3" ry="7" fill="#FFF" />
+                                    </g>
+                                    <!-- Decorations -->
+                                    <circle cx="80" cy="250" r="4" fill="#FFD700" opacity="0.8" />
+                                    <circle cx="120" cy="245" r="3" fill="#FF6B6B" opacity="0.8" />
+                                    <circle cx="160" cy="250" r="4" fill="#4ECDC4" opacity="0.8" />
+                                    <circle cx="200" cy="245" r="3" fill="#FFD700" opacity="0.8" />
+                                    <circle cx="220" cy="250" r="4" fill="#FF6B6B" opacity="0.8" />
+                                    <circle cx="100" cy="185" r="3" fill="#4ECDC4" opacity="0.8" />
+                                    <circle cx="140" cy="190" r="4" fill="#FFD700" opacity="0.8" />
+                                    <circle cx="180" cy="185" r="3" fill="#FF6B6B" opacity="0.8" />
+                                    <text x="150" y="205" text-anchor="middle" fill="rgba(255,255,255,0.9)"
+                                        font-family="Dancing Script" font-size="16">Çınar</text>
+                                    <!-- Gradients -->
+                                    <defs>
+                                        <linearGradient id="cakeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#667eea" />
+                                            <stop offset="100%" style="stop-color:#764ba2" />
+                                        </linearGradient>
+                                        <linearGradient id="cakeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#f093fb" />
+                                            <stop offset="100%" style="stop-color:#f5576c" />
+                                        </linearGradient>
+                                        <linearGradient id="cakeGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#4facfe" />
+                                            <stop offset="100%" style="stop-color:#00f2fe" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <div class="hero-confetti-rain" id="hero-confetti"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TRUVA TEAM SECTION ===== -->
+        <section id="truva-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Dostluk</span>
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 120 40" class="truva-logo-inline" width="120">
+                            <defs>
+                                <linearGradient id="truvaTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFD700" />
+                                    <stop offset="100%" style="stop-color:#FFA500" />
+                                </linearGradient>
+                            </defs>
+                            <text x="60" y="30" text-anchor="middle" fill="url(#truvaTextGrad)"
+                                font-family="Playfair Display" font-size="28" font-weight="700">TRUVA</text>
+                        </svg>
+                        <br>Ekibi
+                    </h2>
+                    <p class="section-subtitle">Yıllardır dostlarla beraberiz. Ne çıktığımız yollar bizi ayırdı, ne de
+                        zaman. Truva, sıradan bir arkadaş grubu değil — bir aile.</p>
+                </div>
+
+                <div class="truva-story">
+                    <div class="story-card glass-card">
+                        <div class="story-icon">
+                            <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+                                <circle cx="24" cy="24" r="22" stroke="url(#emblemGrad)" stroke-width="2"
+                                    fill="rgba(255,215,0,0.05)" />
+                                <path d="M24 12L28 20H36L30 26L32 34L24 29L16 34L18 26L12 20H20L24 12Z" fill="#FFD700"
+                                    opacity="0.8" />
+                            </svg>
+                        </div>
+                        <h3>Nasıl Başladı?</h3>
+                        <p>Her büyük hikaye gibi, bizimki de küçük bir adımla başladı. Bir araya geldik, güldük,
+                            paylaştık ve farkında bile olmadan bir aile olduk. İşte o ailenin adı:
+                            <strong>TRUVA</strong>.
+                        </p>
+                    </div>
+                    <div class="story-card glass-card">
+                        <div class="story-icon">
+                            <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+                                <circle cx="24" cy="24" r="22" stroke="url(#emblemGrad)" stroke-width="2"
+                                    fill="rgba(255,215,0,0.05)" />
+                                <path d="M24 14C18 14 14 18 14 24C14 30 18 34 24 34C30 34 34 30 34 24" stroke="#FFD700"
+                                    stroke-width="2" fill="none" />
+                                <circle cx="24" cy="24" r="4" fill="#FFD700" opacity="0.8" />
+                            </svg>
+                        </div>
+                        <h3>Bağımız</h3>
+                        <p>Truva sadece bir isim değil, bir söz. "Ne olursa olsun, yanındayız" sözü. Yıllar geçti,
+                            hayatlar değişti ama bu söz hep aynı kaldı.</p>
+                    </div>
+                    <div class="story-card glass-card">
+                        <div class="story-icon">
+                            <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+                                <circle cx="24" cy="24" r="22" stroke="url(#emblemGrad)" stroke-width="2"
+                                    fill="rgba(255,215,0,0.05)" />
+                                <path d="M24 16L26.5 21H32L27.5 25L29 30.5L24 27L19 30.5L20.5 25L16 21H21.5L24 16Z"
+                                    fill="#FF6B6B" opacity="0.8" />
+                                <path
+                                    d="M16 14L17 16.5H19.5L17.5 18L18.5 20.5L16 19L13.5 20.5L14.5 18L12.5 16.5H15L16 14Z"
+                                    fill="#4ECDC4" opacity="0.6" />
+                                <path d="M34 32L35 34H37L35.5 35.5L36 37.5L34 36.5L32 37.5L32.5 35.5L31 34H33L34 32Z"
+                                    fill="#FFD700" opacity="0.6" />
+                            </svg>
+                        </div>
+                        <h3>Çınar'ın Yeri</h3>
+                        <p>Ve bu ailenin en değerli parçalarından biri: <strong>Çınar</strong>. Seninle geçen her an, bu
+                            hikayeye yeni bir sayfa ekliyor. İyi ki varsın, iyi ki doğdun!</p>
+                    </div>
+                </div>
+
+                <!-- Truva Emblem Large -->
+                <div class="truva-emblem-large">
+                    <svg viewBox="0 0 300 300" class="emblem-large-svg">
+                        <defs>
+                            <linearGradient id="emblemGradLarge" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFD700" />
+                                <stop offset="50%" style="stop-color:#FFA500" />
+                                <stop offset="100%" style="stop-color:#FF6347" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <circle cx="150" cy="150" r="140" fill="none" stroke="url(#emblemGradLarge)" stroke-width="1"
+                            opacity="0.2" stroke-dasharray="5 5" />
+                        <circle cx="150" cy="150" r="120" fill="none" stroke="url(#emblemGradLarge)" stroke-width="2"
+                            opacity="0.4" />
+                        <circle cx="150" cy="150" r="100" fill="none" stroke="url(#emblemGradLarge)" stroke-width="1"
+                            opacity="0.2" />
+                        <!-- Shield shape -->
+                        <path d="M150 40 L220 80 L220 160 C220 220 150 260 150 260 C150 260 80 220 80 160 L80 80 Z"
+                            fill="rgba(255,215,0,0.03)" stroke="url(#emblemGradLarge)" stroke-width="2"
+                            filter="url(#glow)" />
+                        <text x="150" y="140" text-anchor="middle" fill="url(#emblemGradLarge)"
+                            font-family="Playfair Display" font-size="40" font-weight="800"
+                            filter="url(#glow)">TRUVA</text>
+                        <text x="150" y="170" text-anchor="middle" fill="url(#emblemGradLarge)" font-family="Inter"
+                            font-size="14" letter-spacing="8" opacity="0.8">EKİBİ</text>
+                        <text x="150" y="200" text-anchor="middle" fill="url(#emblemGradLarge)"
+                            font-family="Dancing Script" font-size="16" opacity="0.6">Yıllardır Birlikte</text>
+                        <!-- Stars around -->
+                        <circle cx="150" cy="55" r="3" fill="#FFD700" class="emblem-star" />
+                        <circle cx="210" cy="90" r="2" fill="#FFA500" class="emblem-star" />
+                        <circle cx="90" cy="90" r="2" fill="#FF6347" class="emblem-star" />
+                        <circle cx="210" cy="200" r="2" fill="#FFD700" class="emblem-star" />
+                        <circle cx="90" cy="200" r="2" fill="#FFA500" class="emblem-star" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TIMELINE SECTION ===== -->
+        <section id="timeline-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Zaman Çizelgesi</span>
+                    <h2 class="section-title">Dostluğumuzun Yolculuğu</h2>
+                    <p class="section-subtitle">Her anı birlikte yaşadık, her hikayeyi birlikte yazdık.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item timeline-left">
+                        <div class="timeline-dot">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-year">Başlangıç</div>
+                            <h3>İlk Tanışma</h3>
+                            <p>Hayatlarımız kesişti ve hiçbir şeyin aynı olmayacağını henüz bilmiyorduk. Küçük bir
+                                "merhaba" ile başlayan büyük bir hikaye.</p>
+                            <div class="timeline-emoji">🤝</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item timeline-right">
+                        <div class="timeline-dot">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-year">Büyüme</div>
+                            <h3>Truva Kuruluyor</h3>
+                            <p>Artık sadece arkadaş değil, bir ekiptik. Truva adını aldık ve bu isimle beraber
+                                sorumluluklarımız, anılarımız ve bağlarımız güçlendi.</p>
+                            <div class="timeline-emoji">🏛️</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item timeline-left">
+                        <div class="timeline-dot">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-year">Zorluklar</div>
+                            <h3>Beraber Güçlendik</h3>
+                            <p>Hayat bize zorluklar çıkardı ama hiçbir zaman yalnız kalmadık. Her düştüğümüzde
+                                birbirimizi kaldırdık, her karanlıkta birbirimize ışık olduk.</p>
+                            <div class="timeline-emoji">💪</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item timeline-right">
+                        <div class="timeline-dot">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-year">Bugün</div>
+                            <h3>Hâlâ Birlikteyiz</h3>
+                            <p>Yıllar geçti, hayatlar değişti ama bir şey hep aynı kaldı: Truva ailesi. Ve bugün, bu
+                                ailenin en özel üyelerinden birinin doğum gününü kutluyoruz!</p>
+                            <div class="timeline-emoji">🎉</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item timeline-center">
+                        <div class="timeline-dot timeline-dot-special">
+                            <span class="dot-pulse"></span>
+                        </div>
+                        <div class="timeline-card glass-card timeline-card-special">
+                            <div class="timeline-year">Gelecek</div>
+                            <h3>Sonsuza Dek</h3>
+                            <p>Bu hikaye bitmeyecek. Daha yazacak çok sayfamız, paylaşacak çok anımız var. Truva sonsuza
+                                kadar!</p>
+                            <div class="timeline-emoji">♾️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WISHES / MESSAGES SECTION ===== -->
+        <section id="wishes-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Dilekler</span>
+                    <h2 class="section-title">Doğum Günü Dilekleri</h2>
+                    <p class="section-subtitle">Truva ekibinin her üyesinden sana özel bir mesaj</p>
+                </div>
+
+                <div class="wishes-grid">
+                    <div class="wish-card glass-card" data-color="gold">
+                        <div class="wish-avatar">
+                            <div class="avatar-circle" style="--avatar-color: #FFD700;">
+                                <span>T</span>
+                            </div>
+                        </div>
+                        <div class="wish-content">
+                            <h4>Truva Ekibi</h4>
+                            <p>"Çınar, sen bu ekibin kalbisin. Seninle geçen her an, hayata atılmış en güzel adımlardan
+                                biri oldu. İyi ki doğdun, iyi ki varsın! 🎂"</p>
+                        </div>
+                        <div class="wish-decoration">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <path d="M30 5L35 20H50L38 30L42 45L30 35L18 45L22 30L10 20H25L30 5Z"
+                                    fill="currentColor" opacity="0.1" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="wish-card glass-card" data-color="coral">
+                        <div class="wish-avatar">
+                            <div class="avatar-circle" style="--avatar-color: #FF6B6B;">
+                                <span>❤️</span>
+                            </div>
+                        </div>
+                        <div class="wish-content">
+                            <h4>Sevgiyle</h4>
+                            <p>"Hayatta bazı insanlar vardır, onlar olmazsa hayat yarım kalır. Sen o insanlardan birisin
+                                Çınar. Doğum günün kutlu olsun, nice mutlu yıllara! 🌟"</p>
+                        </div>
+                        <div class="wish-decoration">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <circle cx="30" cy="30" r="25" fill="currentColor" opacity="0.1" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="wish-card glass-card" data-color="teal">
+                        <div class="wish-avatar">
+                            <div class="avatar-circle" style="--avatar-color: #4ECDC4;">
+                                <span>🎯</span>
+                            </div>
+                        </div>
+                        <div class="wish-content">
+                            <h4>Gelecek İçin</h4>
+                            <p>"Yeni yaşında tüm hayallerin gerçek olsun. Başarıların kat kat artsın, gülen yüzün hiç
+                                solmasın. Truva olarak arkandayız, her zaman! 🚀"</p>
+                        </div>
+                        <div class="wish-decoration">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <polygon points="30,5 55,55 5,55" fill="currentColor" opacity="0.1" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="wish-card glass-card" data-color="purple">
+                        <div class="wish-avatar">
+                            <div class="avatar-circle" style="--avatar-color: #A78BFA;">
+                                <span>🌙</span>
+                            </div>
+                        </div>
+                        <div class="wish-content">
+                            <h4>Gece Yarısı Notları</h4>
+                            <p>"Unutma, her zaman bir telefon kadar yakınız. Her gece yarısı, her zor günde, her güzel
+                                anda — Truva hep yanında. Doğum günün mübarek olsun! 💫"</p>
+                        </div>
+                        <div class="wish-decoration">
+                            <svg viewBox="0 0 60 60" width="60" height="60">
+                                <path d="M30 5C35 15 45 20 55 20C55 35 45 50 30 55C15 50 5 35 5 20C15 20 25 15 30 5Z"
+                                    fill="currentColor" opacity="0.1" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LETTER SECTION ===== -->
+        <section id="letter-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Mektup</span>
+                    <h2 class="section-title">Sana Özel Bir Mektup</h2>
+                </div>
+
+                <div class="letter-container">
+                    <div class="letter-envelope" id="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">
+                            <div class="envelope-heart">
+                                <svg viewBox="0 0 24 24" fill="#FF6B6B" width="40" height="40">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                </svg>
+                            </div>
+                            <p class="envelope-text">Mektubu açmak için tıkla</p>
+                        </div>
+                    </div>
+
+                    <div class="letter-paper" id="letter-paper">
+                        <div class="letter-header-decor">
+                            <svg viewBox="0 0 200 30" width="200" height="30">
+                                <line x1="0" y1="15" x2="70" y2="15" stroke="#FFD700" stroke-width="1" opacity="0.5" />
+                                <circle cx="85" cy="15" r="3" fill="#FFD700" opacity="0.5" />
+                                <circle cx="100" cy="15" r="5" fill="#FFD700" opacity="0.8" />
+                                <circle cx="115" cy="15" r="3" fill="#FFD700" opacity="0.5" />
+                                <line x1="130" y1="15" x2="200" y2="15" stroke="#FFD700" stroke-width="1"
+                                    opacity="0.5" />
+                            </svg>
+                        </div>
+                        <div class="letter-body">
+                            <p class="letter-greeting">Sevgili Çınar,</p>
+                            <p>Bu mektubu sana Truva ekibinin tüm üyeleri adına yazıyorum. Yıllar boyunca beraber
+                                güldük, ağladık, paylaştık ve büyüdük. Sen bu ailenin vazgeçilmez bir parçasısın.</p>
+                            <p>Hatırlıyor musun, ilk tanıştığımız günleri? O zamanlar hiçbirimiz bilmiyorduk ki bu
+                                dostluk yıllar boyunca sürecek, güçlenecek ve hepimizi daha iyi insanlar yapacak.</p>
+                            <p>Sen, Çınar, bu grubun en değerli insanlarından birisin. Güler yüzünle, samimiyetinle ve
+                                her zaman yanımızda oluşunla hayatlarımıza anlam katıyorsun.</p>
+                            <p>Yeni yaşında sana en güzel dileklerimizi yolluyoruz. Sağlık, mutluluk, başarı ve bol bol
+                                gülümseme! Daha nice yılları birlikte kutlamak dileğiyle...</p>
+                            <p class="letter-closing">Seni çok seviyoruz!</p>
+                            <p class="letter-signature">— Truva Ekibi ❤️</p>
+                        </div>
+                        <div class="letter-footer-decor">
+                            <svg viewBox="0 0 200 30" width="200" height="30">
+                                <line x1="0" y1="15" x2="70" y2="15" stroke="#FFD700" stroke-width="1" opacity="0.5" />
+                                <circle cx="85" cy="15" r="3" fill="#FFD700" opacity="0.5" />
+                                <circle cx="100" cy="15" r="5" fill="#FFD700" opacity="0.8" />
+                                <circle cx="115" cy="15" r="3" fill="#FFD700" opacity="0.5" />
+                                <line x1="130" y1="15" x2="200" y2="15" stroke="#FFD700" stroke-width="1"
+                                    opacity="0.5" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BIRTHDAY COUNTDOWN ===== -->
+        <section id="countdown-section" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Özel An</span>
+                    <h2 class="section-title">Bu Günü Birlikte Kutluyoruz</h2>
+                </div>
+                <div class="countdown-wrapper">
+                    <div class="countdown-card glass-card">
+                        <div class="countdown-inner">
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="cd-hours">00</span>
+                                <span class="countdown-label">Saat</span>
+                            </div>
+                            <div class="countdown-separator">:</div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="cd-minutes">00</span>
+                                <span class="countdown-label">Dakika</span>
+                            </div>
+                            <div class="countdown-separator">:</div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="cd-seconds">00</span>
+                                <span class="countdown-label">Saniye</span>
+                            </div>
+                        </div>
+                        <p class="countdown-text">Doğum gününden bu kadar zaman geçti! 🎂</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MUSIC PLAYER ===== -->
+        <div class="music-player" id="music-player">
+            <button class="music-btn" id="music-toggle" title="Müzik Aç/Kapat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"
+                    class="music-icon-on">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"
+                    class="music-icon-off" style="display:none;">
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+            </button>
+            <div class="music-visualizer">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+
+        <!-- ===== FIREWORKS BUTTON ===== -->
+        <button class="fireworks-btn" id="fireworks-btn" title="Havai Fişek!">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                <path
+                    d="M12 2v8M4.93 4.93l5.66 5.66M2 12h8M4.93 19.07l5.66-5.66M12 22v-8M19.07 19.07l-5.66-5.66M22 12h-8M19.07 4.93l-5.66 5.66" />
+            </svg>
+        </button>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 30" width="100" height="30">
+                            <text x="50" y="22" text-anchor="middle" fill="#FFD700" font-family="Playfair Display"
+                                font-size="20" font-weight="700">TRUVA</text>
+                        </svg>
+                    </div>
+                    <p class="footer-text">Sevgiyle hazırlandı ❤️</p>
+                    <p class="footer-year">2026</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ===== CONFETTI CANVAS ===== -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ===== FIREWORKS CANVAS ===== -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
